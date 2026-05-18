@@ -52416,7 +52416,7 @@
 			(justify left)
 		)
 	)
-	(gr_text "Sofle Wireless - revision by MB"
+	(gr_text "SofleMB - v1.1"
 		(at 205.03912 125.80264 20.8)
 		(layer "F.SilkS")
 		(uuid "dcec71cc-0968-4cb9-9294-8124f6bc22a1")
@@ -52427,7 +52427,7 @@
 			)
 		)
 	)
-	(gr_text "Sofle Wireless - revision by MB"
+	(gr_text "SofleMB - v1.1"
 		(at 205.033043 125.780453 20.8)
 		(layer "B.SilkS")
 		(uuid "3c070e5f-a2e9-4d37-8fa9-b42652003e76")
