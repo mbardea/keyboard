@@ -1,7 +1,0 @@
-(fp_lib_table
-  (lib (name "SofleChoc")(type "KiCad")(uri "${KIPRJMOD}/SofleChoc.pretty")(options "")(descr ""))
-  (lib (name "SofleKeyboard-footprint")(type "KiCad")(uri "${KIPRJMOD}/../../footprints/SofleKeyboard-footprint.pretty")(options "")(descr ""))
-  (lib (name "nice_nano")(type "KiCad")(uri "/home/mbardea/proj/keyboard/libs/nice_nano.pretty")(options "")(descr ""))
-  (lib (name "keyboard-misc")(type "KiCad")(uri "/home/mbardea/proj/keyboard/libs/keyboard-misc.pretty")(options "")(descr ""))
-  (lib (name "nice_view")(type "KiCad")(uri "/home/mbardea/proj/keyboard/libs/nice_view.pretty")(options "")(descr ""))
-)
