@@ -1,0 +1,34 @@
+# KiCad backups and autosave
+*-backups/
+*-bak
+*.bak
+_autosave-*
+~*.lck
+
+# KiCad cache and generated files
+fp-info-cache
+*-cache.lib
+*.ses
+*.dsn
+
+# DRC/ERC reports
+DRC.rpt
+ERC.rpt
+
+# Old KiCad formats
+*.pro
+*.sch
+*.sch-bak
+*.lib
+*.dcm
+*.net
+*.rules
+*.bck
+
+# Freerouting
+*.jar
+
+# Logs and junk
+logs/
+junk/
+route_stubs.py
