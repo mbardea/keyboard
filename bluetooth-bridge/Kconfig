@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0
+
+mainmenu "BLE keyboard bridge"
+
+config BRIDGE_MAX_KEYBOARDS
+	int "Keyboards connected at the same time"
+	default 4
+	range 1 4
+
+config BRIDGE_MAX_BONDS
+	int "Saved (bonded) keyboards"
+	default 10
+	range 1 10
+
+config BRIDGE_PAIR_MIN_RSSI
+	int "Minimum RSSI (dBm) for pairing a new keyboard"
+	default -55
+	help
+	  Only an unbonded keyboard at least this strong is accepted while
+	  pairing mode is on, so the bridge never pairs somebody else's keyboard.
+
+config BRIDGE_PAIR_TIMEOUT_S
+	int "Pairing mode timeout (s)"
+	default 60
+
+config BRIDGE_USB_LOG
+	bool "Console and logs on a second USB interface (CDC ACM)"
+	help
+	  Debug aid, off by default. Build with
+	  -DEXTRA_CONF_FILE=usb_log.conf -DEXTRA_DTC_OVERLAY_FILE=usb_log.overlay
+
+source "Kconfig.zephyr"

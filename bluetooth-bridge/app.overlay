@@ -1,0 +1,53 @@
+/*
+ * nice!nano wiring (pro micro pin numbers):
+ *   OLED SDA = pin 2 (P0.17), SCL = pin 3 (P0.20), fixed by the board's i2c0 pinctrl
+ *   Button   = pin 4 (P0.22) to GND
+ */
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+
+/ {
+	chosen {
+		zephyr,display = &ssd1306;
+	};
+
+	aliases {
+		sw0 = &button0;
+	};
+
+	buttons: buttons {
+		compatible = "gpio-keys";
+		button0: button_0 {
+			label = "Pair button";
+			gpios = <&pro_micro 4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			zephyr,code = <INPUT_KEY_0>;
+		};
+	};
+
+	hid_dev_0: hid_dev_0 {
+		compatible = "zephyr,hid-device";
+		label = "BLE Keyboard Bridge";
+		protocol-code = "keyboard";
+		in-report-size = <32>;
+		in-polling-period-us = <1000>;
+	};
+};
+
+&i2c0 {
+	status = "okay";
+	clock-frequency = <I2C_BITRATE_FAST>;
+
+	/* Use compatible "sinowealth,sh1106" instead for SH1106 modules. */
+	ssd1306: ssd1306@3c {
+		compatible = "solomon,ssd1306";
+		reg = <0x3c>;
+		width = <128>;
+		height = <64>;
+		segment-offset = <0>;
+		page-offset = <0>;
+		display-offset = <0>;
+		multiplex-ratio = <63>;
+		segment-remap;
+		com-invdir;
+		prechargep = <0x22>;
+	};
+};

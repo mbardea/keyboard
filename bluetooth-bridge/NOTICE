@@ -1,0 +1,5 @@
+BLE keyboard bridge
+
+boards/nicekeyboards/nice_nano/ is derived from the ZMK Firmware project
+(https://github.com/zmkfirmware/zmk, app/module/boards/nicekeyboards/nice_nano),
+MIT License, Copyright (c) 2020 The ZMK Contributors. See boards/nicekeyboards/nice_nano/LICENSE.
