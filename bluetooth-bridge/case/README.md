@@ -15,7 +15,7 @@ Nothing shows on the lid face. The screws clamp the PCB between the standoffs an
 centres it in the base. No inserts, no PCB screws.
 
 Openings: USB-C stadium opening 14 x 7 mm (north wall; the top arc reaches into the lid, seam at the wall top; pocket behind it for the wider nice!nano board), OLED window with a 1 mm 45 degree
-bevel, encoder bushing hole (7.6 mm) with a boss that rests on the encoder body, and a pin hole for the reset
+bevel, encoder bushing hole (7.6 mm) in a 45 degree finger dish (2.5 mm deep, 17 mm across the top; the shaft is short) with a boss that rests on the encoder body, and a pin hole for the reset
 switch with a guide tube.
 
 ## Assumptions to verify (marked ASSUMED in `case.py`)

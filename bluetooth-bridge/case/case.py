@@ -31,6 +31,10 @@ CORNER_R = 4.5       # outer corner radius
 ENC_BODY_H = 6.5     # ASSUMED: EC11 body top above PCB top (verify)
 ENC_HOLE_D = 7.6     # M7 bushing + clearance
 ENC_BOSS_D = 12.0
+DISH_DEPTH = 2.5     # finger dish around the encoder hole (shaft is short); 45 degree walls print without support
+DISH_FLOOR_D = 12.0  # = boss OD, so the floor is only a 2.2 mm ring
+DISH_SKIRT_D = 19.0  # solid pad under the dish
+DISH_FLOOR_T = 1.6
 OLED_WIN_PAD = 0.4
 WIN_CHAMFER = 1.0    # 45 degree bevel around the OLED window (visible side)
 RESET_HOLE_D = 2.2   # pin poke
@@ -120,7 +124,11 @@ for (hx, hy) in HOLES:
 ex, ey, _ = pcb(*ENC_XY)
 boss_h = H_INT - ENC_BODY_H
 lid += tube(ENC_BOSS_D, ENC_HOLE_D, boss_h + 0.01, ex, ey, Z_WALL - boss_h)
-lid -= cyl(ENC_HOLE_D, LID_T + 2, ex, ey, Z_WALL - 1)
+# finger dish: solid pad under the dish, then a 45 degree conical cut from the top face
+dish_floor_z = Z_WALL + LID_T - DISH_DEPTH
+lid += cyl(DISH_SKIRT_D, Z_WALL + 0.5 - (dish_floor_z - DISH_FLOOR_T), ex, ey, dish_floor_z - DISH_FLOOR_T)
+lid -= Pos(ex, ey, dish_floor_z) * Cone(DISH_FLOOR_D / 2, DISH_FLOOR_D / 2 + DISH_DEPTH + 0.01, DISH_DEPTH + 0.01, align=(Align.CENTER, Align.CENTER, Align.MIN))
+lid -= cyl(ENC_HOLE_D, LID_T + DISH_FLOOR_T + 4, ex, ey, dish_floor_z - DISH_FLOOR_T - 1)
 # OLED window with a 45 degree bevel on the visible side
 x0, y0, x1, y1 = OLED_WIN
 wcx, wcy, _ = pcb((x0 + x1) / 2, (y0 + y1) / 2)
